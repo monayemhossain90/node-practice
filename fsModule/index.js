@@ -6,22 +6,20 @@ const http  = require("http");
 // create server
 const server = http.createServer( async(req,res)=>{
     if(req.url== "/"){
-        // rename file
-        fs.rename("demo.txt","demoNew.txt",async(error)=>{
-            if (error) {
-                res.writeHead(400,{"Content-Type":"text/html"});
+        // rename file sync system
+        const error = fs.renameSync("demo.txt","demoNew.txt")
+           
+        if (error) {
+            res.writeHead(400,{"Content-Type":"text/html"});
                 res.write("File rename failed");
                 res.end();
-                
-            } else {
-                res.writeHead(200,{"Content-Type":"text/html"});
-                res.write("File rename sucessfully done");
+      
+        } else {
+             res.writeHead(200,{"Content-Type":"text/html"});
+                res.write("File rename success");
                 res.end();
-            }
-
-        })
-           
-        
+            
+        }
 
     }
 
