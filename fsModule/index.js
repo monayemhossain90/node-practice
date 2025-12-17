@@ -6,21 +6,21 @@ const http  = require("http");
 // create server
 const server = http.createServer( async(req,res)=>{
     if(req.url== "/"){
-        // delete file async system
+        // delete file sync system
 
-        fs.unlink("demoNew.txt",async(error)=>{
-          if (error) {
-              res.writeHead(400,{"Content-Type":"text/html"});
-            res.write("file removed failed");
-            res.end();
-            
-          } else {
-                 res.writeHead(200,{"Content-Type":"text/html"});
-            res.write("file removed sucess");
-            res.end();
-            
-          }
-        })
+        const error = fs.unlinkSync("demo.txt");
+
+        if (error) {
+          res.writeHead(400,{"Content-Type":"text/html"});
+          res.write("file removed error");
+          res.end();
+          
+        } else {
+          res.writeHead(200,{"Content-Type":"text/html"});
+          res.write("file removed sucess");
+          res.end();
+          
+        }
        
     }
 
